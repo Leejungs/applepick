@@ -21,15 +21,9 @@ The purpose of this project is to provide a more convenient user experience by s
 
 ---
 
-## 3. 시연 영상 (2022 원본 버전)
+## 3. 사용법
 
-[보러가기](https://www.youtube.com/watch?v=_poqCcyFmUc&feature=emb_title)
-
----
-
-## 4. 사용법 (2026 업데이트)
-
-> 2022년 버전에서 스택을 최신화했습니다. Python 3.12 / Flask 3 / Elasticsearch 8.17 / MariaDB 11.4 / Vite + React 18
+> 스택: Python 3.12 / Flask 3 / Elasticsearch 8.17 / MariaDB 11.4 / Vite + React 18
 
 ### 시연용 실행 (가장 간단, Docker 불필요)
 
@@ -92,7 +86,7 @@ npm run dev                                  # http://localhost:3000
 | `ADMIN_TOKEN` | 알림 사용 시 | 크롤러가 알림 목록 API 를 호출할 때 쓰는 내부 토큰 (임의의 긴 문자열) |
 | `SMTP_HOST/USER/PASSWORD/FROM` | 알림 사용 시 | 지정가 알림 메일 발송 (네이버: smtp.naver.com, 앱 비밀번호) |
 
-AI 기능 외에는 외부 API 키가 필요 없습니다. (2022년 버전의 Kakao 키는 당근 수집에만 쓰였고, 당근은 현재 비활성)
+AI 기능 외에는 외부 API 키가 필요 없습니다. (Kakao 키는 당근 수집용이며, 당근은 현재 비활성)
 
 ### 데이터 수집 현황
 
@@ -106,7 +100,7 @@ AI 기능 외에는 외부 API 키가 필요 없습니다. (2022년 버전의 Ka
 
 ---
 
-## 5. AI 어시스턴트 (2026 추가)
+## 4. AI 어시스턴트
 
 `.env` 에 **`OPENAI_API_KEY` 하나만** 넣으면 동작합니다. (LLM 과 인터넷 검색 모두 이 키로 처리, 기본 모델 `gpt-5.4-mini`)
 화면: 상단 메뉴 **AI 어시스턴트** 또는 우측 하단 **AI에게 물어보기** 버튼.
@@ -187,4 +181,4 @@ Vercel 에서의 차이점 (서버리스 환경)
 ### 원본 프로젝트
 
 2022년 국민대학교 캡스톤디자인 14팀의 [애풀 중고물품 조회 및 가격 비교 서비스](https://github.com/kookmin-sw/capstone-2022-14)를 기반으로 합니다.
-중고 마켓 크롤링·통합 검색·가격 추이·지정가 알림의 기본 구조와 위 1~3절, `docs/팀14-*.pdf` 는 원본 팀의 결과물입니다.
+중고 마켓 크롤링·통합 검색·가격 추이·지정가 알림의 기본 구조와 위 1~2절(프로젝트 소개, Abstract)은 원본 팀의 결과물입니다.
