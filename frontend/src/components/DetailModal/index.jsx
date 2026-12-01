@@ -50,6 +50,15 @@ function DetailModal({ detail, onClose }) {
             <Style.Region>{detail.region}</Style.Region>
           </Style.InfoWrapper>
           <Style.Desc>{detail.desc}</Style.Desc>
+          {url && (
+            <Style.BuyButton
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {MARKET_LABEL[detail.market] || detail.market}에서 구매하기 →
+            </Style.BuyButton>
+          )}
         </Style.Main>
         <Style.CloseBtn aria-label="닫기">
           <CloseIcon

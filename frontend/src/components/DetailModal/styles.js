@@ -109,6 +109,26 @@ export const Desc = styled.div`
   font-size: 0.95rem;
 `;
 
+export const BuyButton = styled.a`
+  display: block;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--grad);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.15s, filter 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+`;
+
 export const CloseBtn = styled.button`
   position: absolute;
   top: 12px;
