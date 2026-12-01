@@ -121,7 +121,9 @@ export const BuyButton = styled.a`
   text-align: center;
   text-decoration: none;
   box-shadow: var(--shadow-lg);
-  transition: transform 0.15s, filter 0.15s;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
 
   &:hover {
     transform: translateY(-2px);
@@ -147,5 +149,3 @@ export const CloseBtn = styled.button`
     font-size: 1.5rem !important;
   }
 `;
-
-export const ImgBox = styled.div``;

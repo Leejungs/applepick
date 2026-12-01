@@ -10,5 +10,3 @@ export const ChartWrapper = styled.div`
     padding: 3rem 0;
   }
 `;
-
-export const PriceInfo = styled.div``;

@@ -53,8 +53,6 @@ export const Date = styled.div`
   color: var(--text-faint);
 `;
 
-export const Result = styled.li``;
-
 export const Scroll = styled.div`
   scroll-margin-top: calc(var(--header-h) + 20px);
 `;
