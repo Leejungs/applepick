@@ -8,8 +8,6 @@
 - 발표 자료: [docs/애플픽_발표자료.pdf](docs/애플픽_발표자료.pdf) · 발표 대본: [docs/발표대본.md](docs/발표대본.md)
 - 배포: Vercel (아래 [Vercel 배포](#vercel-배포) 참고)
 
-> 2022년 캡스톤 프로젝트(애풀 중고물품 조회 및 가격 비교 서비스)를 2026년 기준으로 업데이트하고 AI 어시스턴트를 더한 버전입니다.
-
 
 ## 1. 프로젝트 소개
 
@@ -23,7 +21,7 @@ The purpose of this project is to provide a more convenient user experience by s
 
 ---
 
-## 3. 시연 영상
+## 3. 시연 영상 (2022 원본 버전)
 
 [보러가기](https://www.youtube.com/watch?v=_poqCcyFmUc&feature=emb_title)
 
@@ -166,9 +164,27 @@ flowchart LR
 3. Deploy → `https://<프로젝트>.vercel.app` 접속
 
 Vercel 에서의 차이점 (서버리스 환경)
-- 검색은 데모 저장소를 쓰고, 첫 요청 때 **샘플 매물**이 자동 생성됩니다. 실제 번개장터 매물 수집(크롤러)은 로컬/도커에서 실행합니다.
+- 검색은 데모 저장소를 쓰고, 첫 요청 때 `backend/seed/listings.json`(로컬에서 수집한 실제 번개장터 매물)과 시세 차트용 샘플 매물(모델당 `DEMO_SAMPLE_PER_PRODUCT`개, 기본 5)이 함께 적재됩니다.
+- 실제 매물 갱신: `backend/` 에서 `SEARCH_BACKEND=memory DEMO_DATA_FILE=seed/listings.json python crawler/main.py --sources bunjang -p 2 --no-notify` 실행 후 커밋
 - 데이터는 `/tmp` 에 저장되어 서버 인스턴스가 바뀌면 초기화됩니다 (알림·인기 검색어 포함). 시연·공유용으로 쓰고, 지속 운영은 Docker 배포를 권장합니다.
 
 ---
 
+## 만든 사람 / 출처
 
+### 2026 확장 개발 — 이정수 · 최영우
+
+| 영역 | 내용 |
+|---|---|
+| AI 어시스턴트 | LangGraph 에이전트, LangChain 자체 도구 6개, 중고거래 가이드 RAG, OpenAI 웹 검색, SSE 실시간 응답, 채팅 화면 |
+| 스택 최신화 | Python 3.12 / Flask 3 / Elasticsearch 8 / Vite + React 18 로 전환, 번개장터 크롤러 재작성 |
+| 데모 모드 | Elasticsearch·MariaDB 없이 동작하는 파일 기반 검색 저장소 + SQLite, `demo.bat` |
+| Vercel 배포 | 프론트·백엔드 통합 서버리스 배포, 경로 인코딩·의존성 인식 등 배포 오류 수정 |
+| 데이터 | 실제 번개장터 매물 스냅샷 적재, 시세 차트용 샘플 이력 |
+| UI | 상세 모달 이미지 캐러셀 수정, 번개장터 구매 바로가기 버튼, 미사용 코드 정리 |
+| 발표 | 발표 자료, 발표 대본 |
+
+### 원본 프로젝트
+
+2022년 국민대학교 캡스톤디자인 14팀의 [애풀 중고물품 조회 및 가격 비교 서비스](https://github.com/kookmin-sw/capstone-2022-14)를 기반으로 합니다.
+중고 마켓 크롤링·통합 검색·가격 추이·지정가 알림의 기본 구조와 위 1~3절, `docs/팀14-*.pdf` 는 원본 팀의 결과물입니다.
