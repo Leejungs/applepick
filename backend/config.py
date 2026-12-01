@@ -77,6 +77,11 @@ ADMIN_TOKEN = env("ADMIN_TOKEN")
 
 # 데모 저장소가 비어 있으면 API 시작 시 샘플 매물 자동 생성
 DEMO_AUTO_SEED = env("DEMO_AUTO_SEED", "1") == "1"
+# 실제 크롤링 데이터 스냅샷 (있으면 샘플 대신 이걸로 채움). 갱신:
+#   SEARCH_BACKEND=memory DEMO_DATA_FILE=seed/listings.json python crawler/main.py --sources bunjang -p 2 --no-notify
+SEED_DATA_FILE = Path(env("SEED_DATA_FILE", str(BACKEND_DIR / "seed" / "listings.json")))
+# 1 이면 실제 데이터에 샘플(4주치 시세 이력)도 함께 넣는다
+DEMO_SEED_SAMPLE = env("DEMO_SEED_SAMPLE", "0") == "1"
 
 # --- AI 어시스턴트 (OpenAI) ---
 # 이 키 하나로 LLM + 웹 검색이 동작한다. https://platform.openai.com/api-keys 에서 발급

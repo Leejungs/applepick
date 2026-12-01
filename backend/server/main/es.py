@@ -21,9 +21,21 @@ def _seed_demo(store):
 
     if not isinstance(store, MemoryStore) or store.count() > 0 or not config.DEMO_AUTO_SEED:
         return
+    import json
     import os
     import sys
 
+    # 1) 저장소에 함께 배포된 실제 크롤링 데이터 (backend/seed/listings.json)
+    seeded = 0
+    if config.SEED_DATA_FILE.exists():
+        with open(config.SEED_DATA_FILE, encoding="utf-8") as f:
+            docs = json.load(f)
+        seeded = store.bulk_insert(docs.items())
+        log.info("데모 저장소에 실제 매물 %d건 적재 (%s)", seeded, config.SEED_DATA_FILE)
+
+    # 2) 실제 데이터가 없거나, 시세 차트용 4주치 이력을 원하면 샘플도 생성
+    if seeded and not config.DEMO_SEED_SAMPLE:
+        return
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "crawler"))
     from sample import SampleCrawler
 
