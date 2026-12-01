@@ -33,12 +33,13 @@ def _seed_demo(store):
         seeded = store.bulk_insert(docs.items())
         log.info("데모 저장소에 실제 매물 %d건 적재 (%s)", seeded, config.SEED_DATA_FILE)
 
-    # 2) 실제 데이터가 없거나, 시세 차트용 4주치 이력을 원하면 샘플도 생성
-    if seeded and not config.DEMO_SEED_SAMPLE:
+    # 2) 시세 차트용 4주치 샘플 (실제 데이터가 없으면 기본 30개씩)
+    per_product = config.DEMO_SAMPLE_PER_PRODUCT if seeded else 30
+    if per_product <= 0:
         return
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "crawler"))
     from sample import SampleCrawler
 
-    items = SampleCrawler().crawl_data()
+    items = SampleCrawler(per_product=per_product).crawl_data()
     store.bulk_insert((item.doc_id, item.to_doc()) for item in items)
     log.info("데모 저장소에 샘플 매물 %d건 생성", len(items))

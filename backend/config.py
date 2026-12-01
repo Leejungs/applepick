@@ -80,8 +80,8 @@ DEMO_AUTO_SEED = env("DEMO_AUTO_SEED", "1") == "1"
 # 실제 크롤링 데이터 스냅샷 (있으면 샘플 대신 이걸로 채움). 갱신:
 #   SEARCH_BACKEND=memory DEMO_DATA_FILE=seed/listings.json python crawler/main.py --sources bunjang -p 2 --no-notify
 SEED_DATA_FILE = Path(env("SEED_DATA_FILE", str(BACKEND_DIR / "seed" / "listings.json")))
-# 1 이면 실제 데이터에 샘플(4주치 시세 이력)도 함께 넣는다
-DEMO_SEED_SAMPLE = env("DEMO_SEED_SAMPLE", "0") == "1"
+# 실제 데이터에 샘플(4주치 시세 이력)도 함께 넣는다. 모델당 개수 (0 이면 넣지 않음)
+DEMO_SAMPLE_PER_PRODUCT = int(env("DEMO_SAMPLE_PER_PRODUCT", "5"))
 
 # --- AI 어시스턴트 (OpenAI) ---
 # 이 키 하나로 LLM + 웹 검색이 동작한다. https://platform.openai.com/api-keys 에서 발급
